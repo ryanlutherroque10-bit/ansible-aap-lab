@@ -1,0 +1,14 @@
+# Dados locais e credenciais do laboratorio
+inventory-growth*
+inventory-preparation-report-*
+credentials*
+lab-access*
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+*.log
+*.bak
+*.swp
+*backup*
+.env*
