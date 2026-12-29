@@ -1,0 +1,28 @@
+---
+- name: Configurar servidores web
+  hosts: web
+  become: true
+  tasks:
+    - name: Instalar o Apache
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Publicar a pagina
+      ansible.builtin.copy:
+        content: "Ola! Eu sou o {{ inventory_hostname }}\n"
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Ligar o Apache
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true
+
+    - name: Liberar o HTTP no firewall
+      ansible.posix.firewalld:
+        service: http
+        state: enabled
+        permanent: true
+        immediate: true
